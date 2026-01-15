@@ -1,0 +1,94 @@
+{% extends 'essay_ai/base.html' %}
+
+{% block content %}
+<div class="card shadow p-4 border-0" style="border-radius: 20px; background: white;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 style="color: #d81b60;" class="mb-0">📊 Lịch sử bài luận của bạn</h3>
+            <p class="text-muted small">Chào mừng quay trở lại, {{ request.user.username }}! ✨</p>
+        </div>
+        <div class="text-end">
+            <span class="badge rounded-pill bg-light text-dark p-2 border mb-2 d-block" style="color: #ad1457 !important;">
+                Tổng cộng: {{ essays.count }} bài nộp
+            </span>
+            <a href="{% url 'upload' %}" class="btn btn-sm btn-pink" style="background-color: #ff69b4; color: white; border-radius: 20px;">+ Nộp bài mới</a>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead style="background-color: #fff5f7;">
+                <tr>
+                    <th class="border-0">Thời gian</th>
+                    <th class="border-0">Chủ đề dự đoán</th>
+                    <th class="border-0">Điểm số AI</th>
+                    <th class="border-0 text-center">Tài liệu</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for essay in essays %}
+                <tr>
+                    <td class="text-muted">
+                        <small class="d-block fw-bold text-dark">{{ essay.created_at|date:"d/m/Y" }}</small>
+                        <small>{{ essay.created_at|date:"H:i" }}</small>
+                    </td>
+                    <td>
+                        {% if essay.category == 'Cong_nghe' %}
+                            <span class="badge px-3 py-2" style="background:#e3f2fd; color:#0d47a1; border-radius:10px;">💻 Công nghệ</span>
+                        {% elif essay.category == 'Kinh_te' %}
+                            <span class="badge px-3 py-2" style="background:#e8f5e9; color:#1b5e20; border-radius:10px;">📈 Kinh tế</span>
+                        {% elif essay.category == 'Giao_duc' %}
+                            <span class="badge px-3 py-2" style="background:#fff3e0; color:#e65100; border-radius:10px;">🎓 Giáo dục</span>
+                        {% else %}
+                            <span class="badge px-3 py-2 bg-light text-dark">{{ essay.category }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <span class="fw-bold me-2" style="color: #ff69b4;">{{ essay.score }}</span>
+                            <div class="progress flex-grow-1" style="height: 8px; width: 120px; border-radius: 10px;">
+                                <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" 
+                                     style="width: {% widthratio essay.score 1 10 %}%; background-color: #ff69b4;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="text-center">
+                        {% if essay.file %}
+                            <a href="{{ essay.file.url }}" target="_blank" class="btn btn-sm btn-outline-secondary" style="border-radius: 10px;">
+                                📄 Xem file
+                            </a>
+                        {% else %}
+                            <span class="text-muted small">Không có file</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center py-5">
+                        <div class="mb-3">
+                            <img src="https://cdn-icons-png.flaticon.com/512/7486/7486744.png" width="80" style="opacity: 0.3;">
+                        </div>
+                        <h5 class="text-muted">Chưa có bài luận nào được ghi nhận</h5>
+                        <p class="text-muted small">Hãy đảm bảo bạn đã nộp bài sau khi đăng nhập nhé!</p>
+                        <a href="{% url 'upload' %}" class="btn btn-pink mt-2" style="background-color: #ff69b4; color: white; border-radius: 20px; padding: 8px 25px;">
+                            Nộp bài đầu tiên ngay 🌸
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .btn-pink:hover {
+        background-color: #ff1493 !important;
+        box-shadow: 0 4px 12px rgba(255, 105, 180, 0.4);
+    }
+    .table-hover tbody tr:hover {
+        background-color: #fffafa;
+        transition: 0.3s;
+    }
+</style>
+{% endblock %}

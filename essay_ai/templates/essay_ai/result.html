@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kết quả Chấm điểm AI 🌸</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fff0f5; /* Lavender Blush */
+            font-family: 'Quicksand', sans-serif;
+        }
+        .card {
+            border: none;
+            border-radius: 25px;
+            background: #ffffff;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.3);
+        }
+        .text-pink {
+            color: #ff69b4; /* Hot Pink */
+        }
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0 auto;
+            border: 8px solid #ffb6c1; /* Light Pink */
+            color: #ff1493;
+            background-color: #fff5f7;
+            transition: transform 0.3s;
+        }
+        .score-circle:hover {
+            transform: scale(1.1);
+        }
+        .badge-pink {
+            background-color: #ffc0cb;
+            color: #d81b60;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+        }
+        .btn-pink {
+            background-color: #ff69b4;
+            color: white;
+            border-radius: 50px;
+            padding: 10px 30px;
+            border: none;
+            transition: 0.3s;
+        }
+        .btn-pink:hover {
+            background-color: #ff1493;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        }
+        .sparkle { color: #ff69b4; }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="card p-5 mx-auto text-center" style="max-width: 650px;">
+            <h1 class="text-pink mb-4"><span class="sparkle">✨</span> Kết quả Phân tích <span class="sparkle">✨</span></h1>
+            
+            <div class="mb-4">
+                <p class="text-muted mb-1">Sinh viên thực hiện</p>
+                <h3 class="fw-bold">{{ essay.student_name }}</h3>
+            </div>
+
+            <div class="row my-4">
+                <div class="col-6 border-end">
+                    <p class="text-muted mb-2">Chủ đề dự đoán</p>
+                    <span class="badge-pink fw-bold">{{ essay.category }}</span>
+                </div>
+                <div class="col-6">
+                    <p class="text-muted mb-2">Điểm số AI</p>
+                    <div class="score-circle">{{ essay.score }}</div>
+                </div>
+            </div>
+
+            <div class="alert mt-3" style="background-color: #fff0f6; border: 1px dashed #ffb6c1; color: #ad1457;">
+                <strong>Nhận xét từ AI:</strong> Bài luận của bạn có cấu trúc nội dung phù hợp với lĩnh vực <strong>{{ essay.category }}</strong>. Hãy tiếp tục phát huy nhé! 💕
+            </div>
+            
+            <div class="mt-4">
+                <a href="{% url 'upload' %}" class="btn btn-pink btn-lg">Quay lại nộp bài 🌸</a>
+            </div>
+        </div>
+        
+        <p class="text-center mt-4 text-muted" style="font-size: 0.9rem;">
+            Hệ thống được vận hành bởi AI nội bộ • 2026
+        </p>
+    </div>
+</body>
+</html>

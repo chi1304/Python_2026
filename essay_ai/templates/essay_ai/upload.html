@@ -1,0 +1,26 @@
+{% extends 'essay_ai/base.html' %}
+
+{% block title %}Nộp bài luận mới 🌸{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card p-5 mx-auto" style="max-width: 500px;">
+        <h2 class="text-center" style="color: #d81b60;">🌸 AI Essay Grader</h2>
+        <p class="text-center text-muted">Hệ thống phân loại bài luận tự động</p>
+        <hr style="color: #ffb6c1;">
+        
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="mb-4">
+                <label class="form-label fw-bold" style="color: #ad1457;">Tên sinh viên:</label>
+                <input type="text" name="student_name" class="form-control" placeholder="Nhập tên của bạn..." required>
+            </div>
+            <div class="mb-4">
+                <label class="form-label fw-bold" style="color: #ad1457;">Tài liệu (.txt hoặc .pdf):</label>
+                <input type="file" name="file" class="form-control" accept=".txt,.pdf" required>
+            </div>
+            <button type="submit" class="btn btn-pink">Gửi bài & Phân tích ngay ✨</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

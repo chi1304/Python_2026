@@ -1,0 +1,10 @@
+Apple lên tiếng về việc lựa chọn Gemini
+Apple lên tiếng về việc lựa chọn Gemini
+25
+Apple cho biết Google "cung cấp nền tảng năng lực nhất", trong khi Google khẳng định "dữ liệu người dùng Apple sẽ không thuộc về chúng tôi".
+
+Sau nhiều năm đối đầu trên thị trường smartphone, Apple và Google thu hút sự chú ý của giới công nghệ khi xác nhận thỏa thuận hợp tác AI. Công cụ Gemini sẽ không còn chỉ là một ứng dụng cài đặt trên iPhone mà trở thành nền tảng cốt lõi cho Siri và hệ sinh thái Apple Intelligence.
+
+Trong thông báo gửi đến giới truyền thông ngày 13/1, Apple không ngần ngại dành lời khen có cánh cho đối thủ lâu năm, khẳng định quyết định được đưa ra sau một quá trình đánh giá kỹ thuật khắt khe. "Chúng tôi xác định công nghệ của Google cung cấp nền tảng năng lực nhất cho Foundation Models. Chúng tôi rất hào hứng với những trải nghiệm đổi mới mà sự hợp tác này mang lại cho người dùng", hãng cho biết.
+
+Foundation Models là công cụ được Apple ra mắt tháng 10/2025, giúp nhà phát triển xây dựng những trải nghiệm dựa trên mô hình ngôn ngữ lớn (LLM), từ nhật ký cá nhân, tóm tắt bài tập luyện, đến giải thích mang tính hội thoại về các khái niệm khoa học.

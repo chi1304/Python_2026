@@ -1,0 +1,20 @@
+inh viên theo học ngành Công nghệ thông tin - Ứng dụng phần mềm tại Trường Cao đẳng Việt Mỹ Hà Nội sẽ được trang bị kiến thức kỹ năng lập trình để sử dụng được các chương trình, ngôn ngữ lập trình xây dựng được các module, phần mềm ứng dụng trong doanh nghiệp vừa và nhỏ. Vậy lập trình là gì, các ngôn ngữ lập trình phổ biến hiện nay, cơ hội việc làm trong lĩnh vực lập trình là gì. Bài viết sau đây sẽ giúp bạn tìm hiểu rõ hơn.
+
+Lập trình là gì?
+Lập trình là quá trình mà các lập trình viên thiết kế và mô tả các hướng dẫn để máy tính, ứng dụng hoặc chương trình phần mềm có thể thực hiện những thứ họ muốn.
+
+Có thể hiểu chi tiết hơn đó là, bằng cách sử dụng các đoạn code, ngôn ngữ lập trình, và các công cụ có sẵn, các lập trình viên có thể tạo ra các chương trình mới, sửa lỗi hay nâng cấp chương trình đó nhằm mục đích tăng tính hiệu quả của việc sử dụng các thiết bị điện tử hoặc thực hiện các mệnh lệnh với máy tính.
+1. Python
+Ngôn ngữ lập trình Python có ưu điểm là miễn phí, đơn giản, dễ học, linh hoạt… nên nó có vai trò không thể thiếu trong cuộc sống hiện nay. Python còn được sử dụng để dạy học vì có nhiều công cụ và số liệu được cung cấp sẵn hơn so với các loại ngôn ngữ lập trình khác.
+
+2. Ruby
+Ruby cũng là một trong số những ngôn ngữ lập trình cơ bản bởi nó đơn giản, dễ học, dễ nắm bắt, được nhiều người sử dụng.
+
+3. Pascal
+Pascal tuy không quá thông dụng nhưng nó là một trong những ngôn ngữ lập trình khá quen thuộc khi được sử dụng giảng dạy phổ biến trong các giáo trình tin học cho học sinh cấp 2, cấp 3.
+
+Ngôn ngữ này chủ yếu sử dụng từ khóa thay vì các ký tự và dấu ngoặc phức tạp như các loại ngôn ngữ lập trình khác, như C, C++. Ngôn ngữ lập trình này được coi là đơn giản nhất để người mới có thể học và bắt đầu tìm hiểu về cách xây dựng chương trình cơ bản.
+
+4. C
+Được dùng trong hệ điều hành UNIX từ lâu đời, ngôn ngữ lập trình C được xem là không lỗi thời so với những ngôn ngữ lập trình khác. Đây là nền móng vững chắc cho các developer, giúp họ học các ngôn ngữ khác dễ dàng hơn.
+

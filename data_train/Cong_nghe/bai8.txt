@@ -1,0 +1,11 @@
+Chat GPT là gì?
+Chat GPT (Chat Generative Pre-training Transformer) là một Chatbot do OpenAI phát triển dựa trên mô hình Transformer của Google. Đây là một AI (trí tuệ nhân tạo) giúp bạn tạo các cuộc trò chuyện tự động và trả lời các câu hỏi về nhiều chủ đề và lĩnh vực khác nhau. Điểm nổi bật là khả năng tương tác hội thoại tự nhiên.
+
+Được đào tạo từ hàng triệu văn bản công khai, Chat GPT được coi là một trong những mô hình ngôn ngữ tiên tiến hiện nay với khả năng tự động học và làm việc với các loại dữ liệu lớn. Chat GPT có thể đảm nhận tất cả các nhiệm vụ sáng tạo và nghệ thuật, thiết kế và thậm chí tạo hoặc gỡ lỗi trong lập trình.
+
+2Cách thức hoạt động của Chat GPT
+Chat GPT được tinh chỉnh từ GPT-3.5 (hiện tại đã có phiên bản GPT-5), một mô hình ngôn ngữ tạo văn bản. Nó đã được tối ưu hóa cho cuộc đối thoại qua việc sử dụng Học tăng cường từ phản hồi của con người (Reinforcement Learning from Human Feedback - RLHF) - một phương pháp sử dụng các ví dụ của con người để hướng dẫn mô hình đến hành vi mong muốn.
+
+Chat GPT sử dụng các phương pháp tiêu dùng hạ tầng, đồng thời nó cũng lấy dữ liệu từ Internet nâng không gian lưu trữ lên 570GB với vô số thông tin và 300 tỷ từ được “kết nạp” vào hệ thống. Bạn có thể hiểu đơn giản như sau:
+
+Khi bạn đặt câu hỏi đầu vào cho mô hình rằng “Một năm có bao nhiêu tháng?”, nếu mô hình phản hồi sai thì đáp án đúng sẽ được update ngay lập tức. Từ những thí nghiệm nhỏ này sẽ giúp hệ thống được củng cố và dẫn trở nên chuẩn xác hơn.

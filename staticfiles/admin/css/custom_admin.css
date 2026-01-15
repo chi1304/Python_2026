@@ -1,0 +1,40 @@
+/* Tông màu hồng nhạt Pastel */
+:root {
+    --pink-pastel: #fff0f5;    /* Hồng cực nhạt cho nền */
+    --pink-soft: #ffb6c1;      /* Hồng nhạt cho các nút */
+    --pink-text: #ad1457;      /* Chữ màu hồng đậm để dễ đọc */
+    --pink-border: #ffc0cb;    /* Màu viền hồng */
+}
+
+/* Đổi màu thanh Header và Sidebar về tông sáng */
+.main-header, .main-sidebar, .brand-link {
+    background-color: white !important;
+    border-bottom: 1px solid var(--pink-border) !important;
+}
+
+/* Chữ trên menu và logo màu hồng đậm */
+.brand-text, .nav-link p, .nav-link i, .main-header .nav-link {
+    color: var(--pink-text) !important;
+}
+
+/* Khi di chuột hoặc mục đang chọn sẽ hiện hồng nhạt */
+.nav-pills .nav-link.active, .nav-link:hover {
+    background-color: var(--pink-pastel) !important;
+    color: var(--pink-text) !important;
+    border-left: 4px solid var(--pink-soft) !important;
+}
+
+/* Các nút bấm màu hồng nhạt bo góc */
+.btn-primary, .btn-success, .btn-info, .addlink {
+    background-color: var(--pink-soft) !important;
+    border: none !important;
+    color: white !important;
+    border-radius: 20px !important;
+    font-weight: bold !important;
+}
+
+/* Bảng danh sách bài luận */
+.card-header {
+    background-color: var(--pink-pastel) !important;
+    color: var(--pink-text) !important;
+}

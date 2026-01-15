@@ -1,0 +1,16 @@
+I. Phần cứng máy tính là gì?
+Phần cứng (Hardware) là một thuật ngữ dùng để miêu tả tất cả những thiết bị vật lý hữu hình nằm ở bên trong và bên ngoài máy tính mà người dùng có thể nhìn thấy và cầm nắm chúng được. Một chiếc máy tính sẽ được cấu thành từ các thiết bị phần cứng nằm bên ngoài như: Màn hình máy tính, bàn phím keyboard, chuột máy tính, tai nghe, máy in, máy chiếu, loa, USB...
+
+Bên cạnh đó không thể không kể đến những thiết bị nằm bên trong bao gồm: bộ nguồn, chip CPU, bo mạch chủ mainboard, RAM, ROM, card màn hình card âm thanh, quạt tản nhiệt, Modem… cùng một số Drive như: Bluray, DVD, CD-ROM, ổ cứng, ổ đĩa mềm,…
+
+II. Các bộ phận chính trong phần cứng máy tính
+
+Bộ vi xử lý (CPU)
+Khái niệm và vai trò
+CPU là bộ não của máy tính, đảm nhận vai trò xử lý mọi phép tính và điều khiển hoạt động của các linh kiện khác. Chính CPU quyết định tốc độ xử lý và khả năng đa nhiệm của hệ thống, ảnh hưởng trực tiếp đến trải nghiệm người dùng. CPU càng mạnh mẽ, các tác vụ càng được thực thi nhanh và mượt mà, đặc biệt trong các ứng dụng đòi hỏi hiệu năng cao như biên tập video, chơi game hay làm việc với dữ liệu lớn.
+
+Bo mạch chủ (Motherboard)
+Khái niệm và vai trò
+Bo mạch chủ đóng vai trò làm bộ khung kết nối và giao tiếp giữa các linh kiện quan trọng như CPU, RAM, GPU, ổ cứng và thiết bị ngoại vi khác. Nhiệm vụ của bo mạch chủ là đảm bảo tín hiệu truyền tải chính xác, nhanh chóng và ổn định, từ đó giúp các thành phần phối hợp nhịp nhàng, tối ưu hiệu suất toàn hệ thống.
+
+Đồng thời, bo mạch chủ còn chịu trách nhiệm cung cấp nguồn điện ổn định và các chế độ bảo vệ linh kiện khỏi các sự cố phần cứng.
