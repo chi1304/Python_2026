@@ -1,55 +1,298 @@
 {% extends 'essay_ai/base.html' %}
+{% block title %}Hướng dẫn & Tư vấn AI 🌸{% endblock %}
+
 {% block content %}
-<div class="row">
-    <div class="col-md-8 mx-auto">
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
         <div class="card border-0 shadow-lg" style="border-radius: 25px; overflow: hidden;">
-            <div class="p-3 text-center" style="background: linear-gradient(to right, #ff69b4, #ffb6c1); color: white;">
-                <h5 class="mb-0">🌸 Trợ lý Tư vấn Viết luận (Train Data)</h5>
-                <small>Hỏi mình về các chủ đề bạn định viết!</small>
+
+            <!-- Header -->
+            <div class="p-3 text-center d-flex justify-content-between align-items-center"
+                 style="background: linear-gradient(135deg, #ff69b4, #d81b60); color: white;">
+                <div></div>
+                <div>
+                    <h5 class="mb-0">🌸 Trợ lý tư vấn viết luận</h5>
+                    <small class="opacity-75">Được đào tạo bởi AI chuyên về Kinh tế, Công nghệ, Giáo dục</small>
+                </div>
+                <button id="btn-clear-chat" title="Xóa lịch sử chat"
+                        style="background:rgba(255,255,255,0.2); border:none; color:white;
+                               border-radius:50%; width:36px; height:36px; cursor:pointer;
+                               font-size:16px; transition:0.2s;"
+                        onmouseover="this.style.background='rgba(255,255,255,0.35)'"
+                        onmouseout="this.style.background='rgba(255,255,255,0.2)'">
+                    🗑️
+                </button>
             </div>
-            
-            <div id="chat-window" class="p-4" style="height: 400px; overflow-y: auto; background-color: #fff9fb;">
-                <div class="mb-3 text-start">
-                    <div class="p-3 d-inline-block shadow-sm" style="background: white; border-radius: 20px 20px 20px 0; max-width: 80%;">
-                        Chào <strong>{{ request.user.username }}</strong>! Mình đã học xong dữ liệu về Kinh tế, Công nghệ và Giáo dục. Bạn cần tư vấn chủ đề nào không? ✨
+
+            <!-- Chat window -->
+            <div id="chat-window" class="p-4"
+                 style="height: 460px; overflow-y: auto; background-color: #fff9fb;
+                        scroll-behavior: smooth;">
+
+                <!-- Tin nhắn chào mừng từ AI -->
+                <div class="mb-3 text-start" id="welcome-msg">
+                    <div class="p-3 d-inline-block shadow-sm"
+                         style="background:white; border-radius:20px 20px 20px 0;
+                                max-width:82%; border-left:4px solid #ff69b4; font-size:0.92rem;">
+                        Chào <strong>{{ request.user.username }}</strong>! 👋<br>
+                        Mình là trợ lý AI được đào tạo để tư vấn viết luận học thuật.<br>
+                        Bạn có thể hỏi mình về <strong>cấu trúc bài luận</strong>,
+                        <strong>cách viết mở bài/kết bài</strong>, hoặc
+                        <strong>gợi ý luận điểm</strong> cho các chủ đề
+                        Kinh tế, Công nghệ, Giáo dục. ✨
                     </div>
                 </div>
             </div>
 
+            <!-- Typing indicator (ẩn mặc định) -->
+            <div id="typing-indicator" class="px-4 pb-2 d-none">
+                <div class="p-2 d-inline-block"
+                     style="background:white; border-radius:20px 20px 20px 0;
+                            box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+                    <span class="typing-dot"></span>
+                    <span class="typing-dot"></span>
+                    <span class="typing-dot"></span>
+                </div>
+            </div>
+
+            <!-- Input area -->
             <div class="p-3 bg-white border-top">
+                <div id="chat-error" class="alert alert-danger py-2 mb-2 d-none"
+                     style="border-radius:12px; font-size:0.85rem;"></div>
                 <div class="input-group">
-                    <input type="text" id="chat-input" class="form-control border-pink" placeholder="Ví dụ: Làm sao để viết bài Kinh tế tốt?" style="border-radius: 25px 0 0 25px; padding: 12px;">
-                    <button class="btn btn-pink" onclick="sendChat()" style="border-radius: 0 25px 25px 0; background: #ff69b4; color: white; padding: 0 25px;">Gửi</button>
+                    <input type="text" id="chat-input" class="form-control"
+                           placeholder="Ví dụ: Làm sao viết mở bài hay cho chủ đề Giáo dục?"
+                           style="border-radius:25px 0 0 25px; padding:12px 18px;
+                                  border:1.5px solid #ffb6c1; outline:none;">
+                    <button id="btn-send"
+                            style="border-radius:0 25px 25px 0; background:linear-gradient(135deg,#ff69b4,#d81b60);
+                                   color:white; padding:0 28px; border:none; font-weight:bold;
+                                   cursor:pointer; transition:0.2s;"
+                            onmouseover="this.style.opacity='0.88'"
+                            onmouseout="this.style.opacity='1'">
+                        Gửi ✉️
+                    </button>
+                </div>
+                <div class="text-center mt-2">
+                    <small class="text-muted" style="font-size:0.75rem;">
+                        💡 Gợi ý: "Viết thân bài về tác động AI đến giáo dục" •
+                        "Cách dẫn chứng trong bài kinh tế" •
+                        "Kết bài thuyết phục là gì?"
+                    </small>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<script>
-function sendChat() {
-    let input = document.getElementById('chat-input');
-    let window = document.getElementById('chat-window');
-    let msg = input.value.trim();
-    if (!msg) return;
-
-    // Hiển thị tin nhắn người dùng
-    window.innerHTML += `<div class="text-end mb-3"><div class="p-3 d-inline-block text-white" style="background: #ff69b4; border-radius: 20px 20px 0 20px; max-width: 80%;">${msg}</div></div>`;
-    input.value = "";
-    window.scrollTop = window.scrollHeight;
-
-    // Gọi API xử lý dữ liệu
-    fetch(`/chatbot-api/?message=${msg}`)
-        .then(res => res.json())
-        .then(data => {
-            window.innerHTML += `<div class="mb-3 text-start"><div class="p-3 d-inline-block shadow-sm" style="background: #ffffff; border-radius: 20px 20px 20px 0; max-width: 80%; border-left: 4px solid #ff69b4;">${data.reply}</div></div>`;
-            window.scrollTop = window.scrollHeight;
-        });
+<style>
+/* Typing dots animation */
+.typing-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: #ff69b4;
+    border-radius: 50%;
+    margin: 0 2px;
+    animation: bounce 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30%            { transform: translateY(-8px); }
 }
 
-// Gửi bằng phím Enter
-document.getElementById('chat-input').addEventListener('keypress', function (e) {
-    if (e.key === 'Enter') sendChat();
+/* User bubble */
+.bubble-user {
+    background: linear-gradient(135deg, #ff69b4, #d81b60);
+    color: white;
+    border-radius: 20px 20px 0 20px;
+    max-width: 80%;
+    padding: 10px 16px;
+    display: inline-block;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    word-break: break-word;
+}
+/* AI bubble */
+.bubble-ai {
+    background: white;
+    border-radius: 20px 20px 20px 0;
+    border-left: 4px solid #ff69b4;
+    max-width: 82%;
+    padding: 12px 16px;
+    display: inline-block;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    word-break: break-word;
+    box-shadow: 0 2px 12px rgba(255,105,180,0.10);
+    white-space: pre-wrap;
+}
+</style>
+
+<script>
+// Lấy CSRF token từ cookie (Django yêu cầu khi POST)
+function getCsrfToken() {
+    const name = 'csrftoken';
+    const cookies = document.cookie.split(';');
+    for (let c of cookies) {
+        const trimmed = c.trim();
+        if (trimmed.startsWith(name + '=')) {
+            return decodeURIComponent(trimmed.slice(name.length + 1));
+        }
+    }
+    return '{{ csrf_token }}';   // Fallback từ Django template
+}
+
+const chatWindow   = document.getElementById('chat-window');
+const chatInput    = document.getElementById('chat-input');
+const btnSend      = document.getElementById('btn-send');
+const btnClear     = document.getElementById('btn-clear-chat');
+const typingEl     = document.getElementById('typing-indicator');
+const chatErrorEl  = document.getElementById('chat-error');
+
+// ── Thêm bong bóng người dùng ──────────────────────────────────────────────
+function appendUserBubble(text) {
+    const div = document.createElement('div');
+    div.className = 'mb-3 text-end';
+    div.innerHTML = `<div class="bubble-user">${escapeHtml(text)}</div>`;
+    chatWindow.appendChild(div);
+    chatWindow.scrollTop = chatWindow.scrollHeight;
+}
+
+// ── Thêm bong bóng AI với hiệu ứng đánh chữ từ từ ──────────────────────────
+function appendAiBubbleTypewriter(text, onComplete) {
+    const div = document.createElement('div');
+    div.className = 'mb-3 text-start';
+    
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble-ai';
+    bubble.style.minHeight = '24px';
+    
+    div.appendChild(bubble);
+    chatWindow.appendChild(div);
+    chatWindow.scrollTop = chatWindow.scrollHeight;
+
+    let index = 0;
+    // Tốc độ linh hoạt: tin nhắn dài sẽ hiển thị nhiều ký tự mỗi tick để đỡ phải đợi lâu
+    let charsPerTick = 1;
+    let delay = 15; // miligiây giữa mỗi lần thêm chữ
+
+    if (text.length > 500) {
+        charsPerTick = 3;
+        delay = 12;
+    } else if (text.length > 200) {
+        charsPerTick = 2;
+        delay = 15;
+    }
+
+    function type() {
+        if (index < text.length) {
+            bubble.textContent += text.substring(index, index + charsPerTick);
+            index += charsPerTick;
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+            setTimeout(type, delay);
+        } else {
+            // Ghi đè lại toàn bộ text gốc để chắc chắn không bị thiếu/lẻ ký tự
+            bubble.textContent = text;
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+            if (onComplete) onComplete();
+        }
+    }
+    type();
+}
+
+// ── Escape HTML để tránh XSS ──────────────────────────────────────────────
+function escapeHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+              .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+// ── Hiện / ẩn lỗi ─────────────────────────────────────────────────────────
+function showError(msg) {
+    chatErrorEl.textContent = msg;
+    chatErrorEl.classList.remove('d-none');
+    setTimeout(() => chatErrorEl.classList.add('d-none'), 6000);
+}
+
+// ── Gửi tin nhắn ──────────────────────────────────────────────────────────
+async function sendChat() {
+    const msg = chatInput.value.trim();
+    if (!msg) return;
+
+    chatErrorEl.classList.add('d-none');
+    chatInput.value = '';
+    chatInput.disabled = true;
+    btnSend.disabled  = true;
+
+    appendUserBubble(msg);
+
+    // Hiện typing indicator
+    typingEl.classList.remove('d-none');
+    chatWindow.scrollTop = chatWindow.scrollHeight;
+
+    try {
+        const resp = await fetch("{% url 'api_chatbox' %}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCsrfToken(),
+            },
+            body: JSON.stringify({ message: msg }),
+        });
+
+        const data = await resp.json();
+        typingEl.classList.add('d-none');
+
+        if (data.status === 'success') {
+            appendAiBubbleTypewriter(data.reply, () => {
+                chatInput.disabled = false;
+                btnSend.disabled   = false;
+                chatInput.focus();
+            });
+        } else {
+            showError('⚠️ ' + (data.message || 'AI chưa sẵn sàng. Vui lòng thử lại.'));
+            chatInput.disabled = false;
+            btnSend.disabled   = false;
+            chatInput.focus();
+        }
+    } catch (err) {
+        typingEl.classList.add('d-none');
+        showError('❌ Lỗi kết nối server. Vui lòng kiểm tra lại.');
+        chatInput.disabled = false;
+        btnSend.disabled   = false;
+        chatInput.focus();
+    }
+}
+
+// ── Xóa lịch sử chat ──────────────────────────────────────────────────────
+btnClear.addEventListener('click', async () => {
+    if (!confirm('Bạn có chắc muốn xóa toàn bộ lịch sử chat không?')) return;
+    try {
+        await fetch("{% url 'api_clear_chat' %}", {
+            method: 'POST',
+            headers: { 'X-CSRFToken': getCsrfToken() },
+        });
+    } catch (_) { /* Bỏ qua lỗi mạng khi xóa */ }
+
+    // Xóa toàn bộ nội dung chat (giữ lại welcome message)
+    chatWindow.innerHTML = `
+        <div class="mb-3 text-start" id="welcome-msg">
+            <div class="p-3 d-inline-block shadow-sm"
+                 style="background:white; border-radius:20px 20px 20px 0;
+                        max-width:82%; border-left:4px solid #ff69b4; font-size:0.92rem;">
+                Lịch sử đã được xóa! Bạn có thể bắt đầu cuộc trò chuyện mới. 🌸
+            </div>
+        </div>`;
+});
+
+// ── Sự kiện gửi ───────────────────────────────────────────────────────────
+btnSend.addEventListener('click', sendChat);
+chatInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendChat();
+    }
 });
 </script>
 {% endblock %}

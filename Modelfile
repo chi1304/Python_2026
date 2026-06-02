@@ -1,0 +1,12 @@
+# Sử dụng base model Llama 3 8B Instruct tối ưu hóa cho CPU (tải tự động từ Ollama library)
+FROM c:/Projects/AISystem/models/llama3-gguf/Meta-Llama-3-8B-Instruct-Q4_K_M.gguf
+
+# Áp dụng LoRA adapter của bạn bằng đường dẫn tuyệt đối chuẩn Windows
+ADAPTER c:/Projects/AISystem/models/essay-assistant-merged.gguf
+
+# Cấu hình các tham số sinh chữ tốt nhất
+PARAMETER temperature 0.7
+PARAMETER top_p 0.9
+PARAMETER stop "<|eot_id|>"
+PARAMETER stop "<|start_header_id|>"
+PARAMETER stop "<|end_header_id|>"

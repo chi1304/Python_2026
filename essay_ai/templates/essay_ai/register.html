@@ -12,6 +12,8 @@
         .form-label { color: #ad1457; font-weight: bold; }
         input { border-radius: 15px !important; border: 2px solid #ffb6c1 !important; padding: 10px; margin-bottom: 5px; width: 100%; }
         .helptext { font-size: 0.8rem; color: #777; display: block; margin-bottom: 10px; }
+        .alert-soft { background: #fff1f4; border: 1px solid #ffc1d5; color: #ad1457; border-radius: 16px; }
+        .field-error { color: #d81b60; font-size: 0.9rem; margin-bottom: 8px; }
     </style>
 </head>
 <body>
@@ -20,6 +22,14 @@
             <h2 class="text-center" style="color: #d81b60;">🌸 Tạo tài khoản mới</h2>
             <p class="text-center text-muted">Bắt đầu hành trình viết luận cùng AI</p>
             <hr style="color: #ffb6c1;">
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-soft mb-4">
+                    {% for error in form.non_field_errors %}
+                        <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
             
             <form method="post">
                 {% csrf_token %}
@@ -27,6 +37,9 @@
                     <div class="mb-2">
                         <label class="form-label">{{ field.label }}</label>
                         {{ field }}
+                        {% for error in field.errors %}
+                            <div class="field-error">{{ error }}</div>
+                        {% endfor %}
                         {% if field.help_text %}
                             <small class="helptext">{{ field.help_text|safe }}</small>
                         {% endif %}

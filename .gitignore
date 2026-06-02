@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+ENV/
+
+# Django
+db.sqlite3
+media/
+staticfiles/
+static/
+
+# Large Model weights and compressed files (CRITICAL: Do not upload to GitHub!)
+models/
+*.zip
+*.tar.gz
+*.tgz
+
+# IDEs
+.idea/
+.vscode/
+.gemini/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp

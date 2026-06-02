@@ -10,6 +10,8 @@
         .btn-pink { background-color: #ff69b4; color: white; border-radius: 50px; padding: 12px; border: none; width: 100%; font-weight: bold; transition: 0.3s; }
         .btn-pink:hover { background-color: #ff1493; box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4); color: white; }
         .form-control { border-radius: 15px; border: 2px solid #ffb6c1; padding: 12px; }
+        .alert-soft { background: #fff1f4; border: 1px solid #ffc1d5; color: #ad1457; border-radius: 16px; }
+        .field-error { color: #d81b60; font-size: 0.9rem; margin-top: 6px; }
     </style>
 </head>
 <body>
@@ -18,16 +20,30 @@
             <h2 class="text-center" style="color: #d81b60;">🌸 Đăng nhập</h2>
             <p class="text-center text-muted">Mừng bạn quay trở lại!</p>
             <hr style="color: #ffb6c1;">
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-soft mb-4">
+                    {% for error in form.non_field_errors %}
+                        <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
             
             <form method="post">
                 {% csrf_token %}
                 <div class="mb-4">
                     <label class="form-label fw-bold" style="color: #ad1457;">Tên đăng nhập:</label>
-                    <input type="text" name="username" class="form-control" placeholder="Username của bạn..." required>
+                    <input type="text" name="username" class="form-control" placeholder="Nhập tên đăng nhập của bạn..." value="{{ form.username.value|default:'' }}" required>
+                    {% for error in form.username.errors %}
+                        <div class="field-error">{{ error }}</div>
+                    {% endfor %}
                 </div>
                 <div class="mb-4">
                     <label class="form-label fw-bold" style="color: #ad1457;">Mật khẩu:</label>
                     <input type="password" name="password" class="form-control" placeholder="Mật khẩu..." required>
+                    {% for error in form.password.errors %}
+                        <div class="field-error">{{ error }}</div>
+                    {% endfor %}
                 </div>
                 <button type="submit" class="btn btn-pink">Vào hệ thống ✨</button>
             </form>

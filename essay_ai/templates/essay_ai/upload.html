@@ -1,26 +1,74 @@
 {% extends 'essay_ai/base.html' %}
 
-{% block title %}Nộp bài luận mới 🌸{% endblock %}
+{% block title %}Nộp bài luận 🌸{% endblock %}
 
 {% block content %}
-<div class="container mt-5">
-    <div class="card p-5 mx-auto" style="max-width: 500px;">
-        <h2 class="text-center" style="color: #d81b60;">🌸 AI Essay Grader</h2>
-        <p class="text-center text-muted">Hệ thống phân loại bài luận tự động</p>
-        <hr style="color: #ffb6c1;">
-        
-        <form method="post" enctype="multipart/form-data">
-            {% csrf_token %}
-            <div class="mb-4">
-                <label class="form-label fw-bold" style="color: #ad1457;">Tên sinh viên:</label>
-                <input type="text" name="student_name" class="form-control" placeholder="Nhập tên của bạn..." required>
+<div class="container mt-4">
+    <div class="row justify-content-center">
+
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card p-5" style="border-radius: 24px; border: none;
+                         box-shadow: 0 12px 40px rgba(255,105,180,0.18);">
+
+                <div class="text-center mb-4">
+                    <div style="font-size:3rem;">🌸</div>
+                    <h2 class="fw-bold mb-1" style="color: #d81b60;">Nộp bài luận</h2>
+                    <p class="text-muted mb-0">Hệ thống chấm điểm tự động bằng AI</p>
+                </div>
+
+                <hr style="border-color: #ffb6c1; margin-bottom: 1.8rem;">
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger" style="border-radius: 14px;">
+                            {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold" style="color: #ad1457;">
+                            Tên sinh viên:
+                        </label>
+                        <input type="text" name="student_name" class="form-control"
+                               placeholder="Nhập tên của bạn..."
+                               style="border-radius: 14px; border: 1.5px solid #ffb6c1;
+                                      padding: 12px 16px;" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold" style="color: #ad1457;">
+                            Tài liệu (.txt hoặc .pdf):
+                        </label>
+                        <input type="file" name="file" class="form-control"
+                               accept=".txt,.pdf"
+                               style="border-radius: 14px; border: 1.5px solid #ffb6c1;
+                                      padding: 11px 14px;" required>
+                        <div class="mt-2 text-muted" style="font-size: 0.82rem;">
+                            💡 Tối đa 3.000 ký tự đầu sẽ được AI phân tích.
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn w-100 fw-bold py-3"
+                            style="background: linear-gradient(135deg, #ff69b4, #d81b60);
+                                   color: white; border-radius: 50px; font-size: 1.05rem;
+                                   border: none; transition: 0.25s; letter-spacing: 0.3px;"
+                            onmouseover="this.style.opacity='0.88'"
+                            onmouseout="this.style.opacity='1'">
+                        ✨ Gửi bài &amp; Chấm điểm ngay
+                    </button>
+                </form>
+
+                <div class="mt-4 text-center">
+                    <a href="{% url 'guide' %}" class="text-decoration-none"
+                       style="color: #ff69b4; font-size: 0.9rem;">
+                        🤖 Cần tư vấn viết luận? Chat với AI →
+                    </a>
+                </div>
+
             </div>
-            <div class="mb-4">
-                <label class="form-label fw-bold" style="color: #ad1457;">Tài liệu (.txt hoặc .pdf):</label>
-                <input type="file" name="file" class="form-control" accept=".txt,.pdf" required>
-            </div>
-            <button type="submit" class="btn btn-pink">Gửi bài & Phân tích ngay ✨</button>
-        </form>
+        </div>
     </div>
 </div>
 {% endblock %}

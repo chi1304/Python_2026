@@ -1,0 +1,4 @@
+FROM llama3
+ADAPTER c:/Projects/AISystem/essay_ai/essay_assistant_adapter
+PARAMETER temperature 0.7
+PARAMETER top_p 0.9
